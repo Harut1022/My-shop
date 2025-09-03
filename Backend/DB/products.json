@@ -1,0 +1,122 @@
+[
+  {
+    "id": "1a2b2c",
+    "name": "Wireless Mouse",
+    "description": "Ergonomic wireless mouse",
+    "price": 19.99,
+    "category": "electronics",
+    "imageUrl": "https://resource.logitech.com/w_544,h_466,ar_7:6,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/mice/m330-wireless-silent-mouse/2024-update/gallery/m330-wireless-mouse-top-view-black-gallery-01.png",
+    "inStock": true,
+    "quantity": 120
+  },
+  {
+    "id": "2b1c4d",
+    "name": "Coffee Mug",
+    "description": "Ceramic coffee mug",
+    "price": 9.99,
+    "category": "kitchen",
+    "imageUrl": "https://m.media-amazon.com/images/I/81iiWil8DHL.jpg",
+    "inStock": false,
+    "quantity": 0
+  },
+  {
+    "id": "3c4d7e",
+    "name": "Running Shoes",
+    "description": "Comfortable running shoes",
+    "price": 59.99,
+    "category": "fashion",
+    "imageUrl": "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1743689444-mhl-run-shoes-puma-410-67ee96da42c5e.jpg?crop=1xw:1xh;center,top&resize=980:*",
+    "inStock": true,
+    "quantity": 75
+  },
+  {
+    "id": "1a2b3c",
+    "name": "Wireless Mouse",
+    "description": "Ergonomic wireless mouse",
+    "price": 19.99,
+    "category": "electronics",
+    "imageUrl": "https://resource.logitech.com/w_544,h_466,ar_7:6,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/mice/m330-wireless-silent-mouse/2024-update/gallery/m330-wireless-mouse-top-view-black-gallery-01.png",
+    "inStock": true,
+    "quantity": 120
+  },
+  {
+    "id": "2b3c4d",
+    "name": "Coffee Mug",
+    "description": "Ceramic coffee mug",
+    "price": 9.99,
+    "category": "kitchen",
+    "imageUrl": "https://m.media-amazon.com/images/I/81iiWil8DHL.jpg",
+    "inStock": true,
+    "quantity": 200
+  },
+  {
+    "id": "3c4d5e",
+    "name": "Running Shoes",
+    "description": "Comfortable running shoes",
+    "price": 59.99,
+    "category": "fashion",
+    "imageUrl": "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1743689444-mhl-run-shoes-puma-410-67ee96da42c5e.jpg?crop=1xw:1xh;center,top&resize=980:*",
+    "inStock": true,
+    "quantity": 75
+  },
+  {
+    "id": "1a2e3c",
+    "name": "Wireless Mouse",
+    "description": "Ergonomic wireless mouse",
+    "price": 19.99,
+    "category": "electronics",
+    "imageUrl": "https://resource.logitech.com/w_544,h_466,ar_7:6,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/mice/m330-wireless-silent-mouse/2024-update/gallery/m330-wireless-mouse-top-view-black-gallery-01.png",
+    "inStock": true,
+    "quantity": 120
+  },
+  {
+    "id": "2a3c4d",
+    "name": "Coffee Mug",
+    "description": "Ceramic coffee mug",
+    "price": 9.99,
+    "category": "kitchen",
+    "imageUrl": "https://m.media-amazon.com/images/I/81iiWil8DHL.jpg",
+    "inStock": true,
+    "quantity": 200
+  },
+  {
+    "id": "3c4r5e",
+    "name": "Running Shoes",
+    "description": "Comfortable running shoes",
+    "price": 59.99,
+    "category": "fashion",
+    "imageUrl": "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1743689444-mhl-run-shoes-puma-410-67ee96da42c5e.jpg?crop=1xw:1xh;center,top&resize=980:*",
+    "inStock": true,
+    "quantity": 75
+  },
+  {
+    "id": "1a0b3c",
+    "name": "Wireless Mouse",
+    "description": "Ergonomic wireless mouse",
+    "price": 19.99,
+    "category": "electronics",
+    "imageUrl": "https://resource.logitech.com/w_544,h_466,ar_7:6,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/mice/m330-wireless-silent-mouse/2024-update/gallery/m330-wireless-mouse-top-view-black-gallery-01.png",
+    "inStock": true,
+    "quantity": 120
+  },
+  {
+    "id": "1b3c4d",
+    "name": "Coffee Mug",
+    "description": "Ceramic coffee mug",
+    "price": 9.99,
+    "category": "kitchen",
+    "imageUrl": "https://m.media-amazon.com/images/I/81iiWil8DHL.jpg",
+    "inStock": true,
+    "quantity": 200
+  },
+  {
+    "id": "3c4d59e",
+    "name": "Running Shoes",
+    "description": "Comfortable running shoes",
+    "price": 59.99,
+    "category": "fashion",
+    "imageUrl": "https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1743689444-mhl-run-shoes-puma-410-67ee96da42c5e.jpg?crop=1xw:1xh;center,top&resize=980:*",
+    "inStock": true,
+    "quantity": 75
+  }
+]

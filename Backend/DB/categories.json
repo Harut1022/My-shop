@@ -1,0 +1,33 @@
+[
+    {
+        "id": "001",
+        "img": "https://plus.unsplash.com/premium_photo-1680382578857-c331ead9ed51?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8a2l0Y2hlbnxlbnwwfHwwfHx8MA%3D%3D",
+        "name": "kitchen"
+    },
+    {
+        "id": "002",
+        "img": "https://hpp.arkema.com/files/live/sites/shared_arkema/files/images/markets/Electronics%20electrical/electronics.jpg",
+        "name": "electronics"
+    },
+    {
+        "id": "003",
+        "img": "https://images.unsplash.com/photo-1483985988355-763728e1935b?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8ZmFzaGlvbnxlbnwwfHwwfHx8MA%3D%3D",
+        "name": "fashion"
+    },
+    {
+        "id": "004",
+        "img": "https://images.pexels.com/photos/1207918/pexels-photo-1207918.jpeg?cs=srgb&dl=pexels-fotios-photos-1207918.jpg&fm=jpg",
+        "name": "Coffee Mug"
+    },
+    {
+        "id": "005",
+        "img": "https://hips.hearstapps.com/hmg-prod/images/running-shoes-005-68419d3f4376f.jpg?crop=0.668xw:1.00xh;0.213xw,0&resize=640:*",
+        "name": "Running Shoes"
+    },
+    {
+        "id": "006",
+        "img": "https://www.thevaluestore.in/image/cache/data/logitech/Logitech-M185-Wireless-Mouse-1000x1000.jpg",
+        "name": "Wireless Mouse"
+    }
+
+]
