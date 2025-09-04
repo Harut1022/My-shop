@@ -3,7 +3,7 @@ import React from "react";
 import "../style/Header.css"; // css-ը կապում ենք
 import {NavLink,Outlet} from "react-router-dom"
 
-function Header({cartCount}) {
+function Header({count}) {
   return (
     <header className="header">
         <div className="logo">
@@ -16,9 +16,9 @@ function Header({cartCount}) {
           <li className="cart-link">
               <NavLink to= "/cart">Cart</NavLink>
                 <span
-                    className={`cart-count ${cartCount === 0 ? "zero" : "has-items"}`}
+                    className={`cart-count ${count === 0 ? "zero" : "has-items"}`}
                   >
-                    {cartCount}
+                    {count}
                 </span>
             </li>
           <li><NavLink to= "/order">Orders</NavLink></li>

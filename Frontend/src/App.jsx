@@ -20,14 +20,14 @@ import {
 
 
 
-// import reactLogo from './assets/react.svg'
-// import viteLogo from '/vite.svg'
-
-
-
 function App() {
   const [products, setProducts] = useState([]);
-  const [cart,setCart] = useState({})
+  const [cart,setCart] = useState({
+  userId: null,
+  items: [],
+  totalAmount: 0,
+  createdAt: "2025-09-03T11:25:44.760Z"
+  })
   const [loading, setLoading] = useState(true);
   const [userId, setUserId] = useState("");
   // useEffect(()=>{
@@ -67,7 +67,9 @@ function App() {
   useEffect(() => {
     if (userId) {
       axios.get(`http://localhost:3001/api/cart/${userId}`)
-        .then((res) =>setCart(res.data))
+        .then((res) =>{
+          setCart(res.data)
+        })
         .catch((err) => console.error("Error fetching cart:", err));
     }
   }, [userId]);
@@ -78,7 +80,7 @@ function App() {
   function Layout({ children }) {
   return (
     <>
-      <Header cartCount={cart?.items?.length || 0}/>
+      <Header count={cart?.items?.length || 0}/>
       <main>{children}</main>
       <Footer />
     </>
@@ -116,7 +118,7 @@ const router = createBrowserRouter([
     path: "/cart",
     element: (
       <Layout>
-        <Cart bucket = {cart?.items || []} products = {products} />
+        <Cart bucket = {cart} />
       </Layout>
     ),
   },

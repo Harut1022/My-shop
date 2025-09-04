@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path')
 const {readFile,writeFile} = require('fs/promises');
+const { getProducts } = require('./products');
 const filePath = path.join(__dirname,'..', 'DB', 'carts.json')
 
 
@@ -19,6 +20,7 @@ const getCarts = async () => {
 const getUserCart = (data,userId) =>{
     return data.find(user =>user.userId == userId)
 }
+// const getCartFullProds = ()
 
 //եթե օգտագործող չկա ամբողջ տվյալները ա վելացնենք զամբյուղներում 
 // եթե կա միայն ապրանքները ավելացնենք և թարմացնենք գումարը 
@@ -47,7 +49,7 @@ const addCart = async (userId,data) =>{
     await writeFile(filePath, JSON.stringify(carts,null, 2))
 }
 //թարմացնենք քարտի գումարը 
-    const updateCart = (userCart) =>{
+const updateCart = (userCart) =>{
     userCart.totalAmount = userCart.items.reduce((a,b)=> a + b.quantity * b.price,0)
 }
 
@@ -90,5 +92,23 @@ const clearCart = async(userId)=>{
 }
 
 
+const mergeCartbyProd = async(data)=>{
+    const products = await getProducts()
+    updateCart(data)
+      data.items = data.items.map(item =>{
+      const product = products.find(elm => elm.id === item.productId)
 
-module.exports = {clearCart,deleteItem,getCarts,getUserCart,addCart}
+          return {
+          ...item,
+          name: product?.name,
+          description:product?.description,
+          category:product?.category,
+          imageUrl:product?.imageUrl
+        }
+      })
+
+}
+
+
+
+module.exports = {clearCart,deleteItem,getCarts,getUserCart,addCart,updateCart,mergeCartbyProd}

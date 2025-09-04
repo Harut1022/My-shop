@@ -9,7 +9,8 @@ app.use(express.urlencoded())
 
 const PORT = 3001;
 const {getProducts,getByCategory,getById}  = require("./src/products.js")
-const {deleteItem,clearCart,getUserCart,getCarts,addCart,}  = require("./src/cart.js"); 
+const {deleteItem,clearCart,getUserCart,getCarts,addCart, updateCart, mergeCartbyProd}  = require("./src/cart.js"); 
+
 const { getCategories } = require('./src/category.js');
 // app.use(cors())
 
@@ -37,7 +38,10 @@ app.get('/api/cart/:userId',async(req,res)=>{
     
     let carts = await getCarts()
     let cart =  await getUserCart(carts, userId)
+    const products = await getProducts()
+      
     if(cart){
+      await mergeCartbyProd(cart)
       res.json(cart)
     }else{
       res.status(404).json({error:"Product not found"})

@@ -1,17 +1,5 @@
 [
   {
-    "userId": "u123",
-    "items": [
-      {
-        "productId": "5e6f7g",
-        "quantity": 2,
-        "price": 19.99
-      }
-    ],
-    "totalAmount": 39.98,
-    "createdAt": "2024-08-29T12:00:00Z"
-  },
-  {
     "userId": "838dbaf3-0640-4836-b53a-62efef478c31",
     "items": [
       {
@@ -23,9 +11,31 @@
         "productId": "3c4d5e",
         "quantity": 5,
         "price": 59.99
+      },
+            {
+        "productId": "2b3c4d",
+        "quantity": 5,
+        "price": 59.99
       }
     ],
-    "totalAmount": 0,
+    "totalAmount": 56,
     "createdAt": "2025-09-03T11:25:44.760Z"
+  },
+  {
+    "userId": "4e79e049-d9ac-411e-917d-4f3585c8a8c2",
+    "items": [
+      {
+        "productId": "2b1c4d",
+        "quantity": 2,
+        "price": 19.99
+      },
+      {
+        "productId": "3c4d5e",
+        "quantity": 5,
+        "price": 59.99
+      }
+    ],
+    "totalAmount": 56,
+    "createdAt": "2025-09-04T06:59:23.219Z"
   }
 ]
