@@ -1,13 +1,13 @@
 // src/components/Header.js
 import React from "react";
 import "../style/Header.css"; // css-ը կապում ենք
-import {NavLink,Outlet} from "react-router-dom"
+import {Link, NavLink,Outlet} from "react-router-dom"
 
 function Header({count}) {
   return (
     <header className="header">
         <div className="logo">
-            <h1>My Shop</h1>
+            <NavLink className={"header-logo"} to= "/" >My Shop</NavLink>
         </div>
       <nav>
         <ul className="nav-list">
@@ -18,14 +18,14 @@ function Header({count}) {
                 <span
                     className={`cart-count ${count === 0 ? "zero" : "has-items"}`}
                   >
-                    {count}
+                    {count || 0}
                 </span>
             </li>
           <li><NavLink to= "/order">Orders</NavLink></li>
         </ul>
       </nav>
     </header>
-  );
+  )
 }
 
 export default Header;

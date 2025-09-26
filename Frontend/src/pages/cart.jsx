@@ -1,16 +1,28 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "../style/cart.css";
+import { getCart } from "../services/cartService";
+import CartList from "../components/cart/cartList";
+import ShippingForm from "../components/cart/shippingform";
+import CartCheckout from "../components/cart/cartCheckout";
 // import { FaTrashAlt, FaCheckCircle } from "react-icons/fa";
 
-function Cart({bucket}) {
-  
+function Cart({baba,bucket,onDelete,onUpdate}) {
 
-  const [cartItems, setCartItems] = useState(bucket.items);
+  const [cart,setCart] = useState({
+  userId: baba,
+  items: [],
+  totalAmount: 0,
+  createdAt: ""
+  })
+
+  useEffect(()  =>{
+    if(baba) getCart(baba).then((data)=>setCart(data))
+  },[baba])
   const [checkout, setCheckout] = useState(false);
+  const [shipping,setShipping] = useState({})
   // const handleRemove = (id) => {
   //   setCartItems(cartItems.filter(item => item.id !== id));
   // };
-  console.log(cartItems)
   const handleCheckout = () => {
     setCheckout(true);
     setTimeout(() => {
@@ -22,62 +34,22 @@ function Cart({bucket}) {
 
    
 return (
-  <div className="cart-container">
-  <h1 className="cart-title">🛒 My Cart</h1>
+  <div className="cart-wrapper">
+    <h1 className="cart-main-title">🛒 My Cart</h1>
+    <div className="cart-container flex-layout">
+        {/* Left side: Cart Items */}
+          <CartList cart = {cart}/>
 
-  {cartItems.length === 0 ? (
-    <p className="empty-cart">Your cart is empty 😢</p>
-  ) : (
-    <div className="cart-items">
-      {cartItems.map(item => (
-        <div key={item?.id} className="cart-item animate-item">
-          <img
-            src={item.imageUrl}
-            alt={item.name}
-            className="cart-item-img"
-          />
-
-          <div className="cart-item-info">
-            <h2>{item.name}</h2>
-            <p className="cart-description">{item.description}</p> {/* description */}
-            <div className="cart-price-qty">
-              <p>${item.price.toFixed(2)}</p>
-              <div className="quantity-controls">
-                <button onClick={() => handleDecrease(item.id)}>-</button>
-                <span>{item.quantity}</span>
-                <button onClick={() => handleIncrease(item.id)}>+</button>
-              </div>
-            </div>
-            {item.createdAt && (
-              <small className="cart-time">🕒 {item.createdAt}</small>
-            )}
-          </div>
-
-          <button
-            className="cart-remove"
-            onClick={() => handleRemove(item.id)}
-          >
-            ×
-          </button>
-        </div>
-      ))}
+            {/* Right side: Shipping Form */}
+          <ShippingForm/>
     </div>
-  )}
+     {/* Bottom line with Total + Checkout */}
+      
+        <CartCheckout cart = {cart}/>
+  </div>
+)
 
-  {cartItems.length > 0 && (
-    <div className="cart-footer">
-      <h3>Total: ${bucket.totalAmount?.toFixed(2)}</h3>
-      <button
-        className={`checkout-btn ${checkout ? "checkout-active" : ""}`}
-        onClick={handleCheckout}
-      >
-        {checkout ? <FaCheckCircle className="check-icon" /> : "Checkout"}
-      </button>
-    </div>
-  )}
-</div>
 
-);
 }
 
-export default Cart;
+export default Cart

@@ -12,41 +12,73 @@ import axios from 'axios'
 import ProductItem from './pages/productItem.jsx'
 //import սթայլերը
 import './App.css'
+import './style/home.css'
 // import Routing 
 import {
   createBrowserRouter,
   RouterProvider,
 } from "react-router-dom"
+import Home from './pages/home.jsx'
 
 
 
 function App() {
-  const [products, setProducts] = useState([]);
-  const [cart,setCart] = useState({
-  userId: null,
-  items: [],
-  totalAmount: 0,
-  createdAt: "2025-09-03T11:25:44.760Z"
-  })
-  const [loading, setLoading] = useState(true);
-  const [userId, setUserId] = useState("");
+  // const [products, setProducts] = useState([]);
+   const [userId, setUserId] = useState("");
+  //const [loading, setLoading] = useState(true);
+ 
+  const [cartmsgdone,setCartmsgDone] = useState("")
+ const showNotification = (msg) => {
+    setCartmsgDone(msg);
+    setTimeout(()=>{
+    setCartmsgDone("");
+
+    },2500)
+  };
+  const deleteFromCart = (prodId)=>{
+    axios.delete(`http://localhost:3001/api/cart/${userId}/remove/${prodId}`)
+    .then((res)=>{
+      axios.get(`http://localhost:3001/api/cart/${userId}`)
+        .then((res) =>{
+          setCart(res.data)
+          showNotification("The item is delete from the bucket")
+        })
+        
+    }).catch((err) => console.error("Error fetching cart:", err));
+
+  }
+
+  const updateFromCart = (product,qty) => {
+      // const carted =cart?.items?.map(elm => elm.quantity - qty )
+      axios.put(`http://localhost:3001/api/cart/${userId}/update`,{...product,quantity:qty})
+      .then((res)=>{
+           axios.get(`http://localhost:3001/api/cart/${userId}`)
+        .then((res) =>{
+          setCart(res.data)
+        })
+        
+      })
+      .catch((err) => console.error("Error fetching cart:", err));
+  }
+
   // useEffect(()=>{
   //   axios.get(`http://localhost:3001/api/cart/${}`)
   // })
   
-  useEffect(() => {
-    // Սերվերի query (backend API)
-    axios.get("http://localhost:3001/api/products")
-      .then((res) => {
-        setProducts(res.data);
-        setLoading(false);
-      })
-      .catch((err) => {
-        console.error("Error fetching products:", err);
-        setLoading(false);
-      });
-   }, []);
-   useEffect(()=>{
+  // useEffect(() => {
+  //   // Սերվերի query (backend API)
+  //   axios.get("http://localhost:3001/api/products")
+  //     .then((res) => {
+  //       setProducts(res.data);
+  //       setLoading(false);
+        
+  //     })
+  //     .catch((err) => {
+  //       console.error("Error fetching products:", err);
+  //       setLoading(false);
+  //     });
+  //  }, []);
+useEffect(()=>{
     let storedId = localStorage.getItem("userId");
  
     if(storedId){
@@ -63,16 +95,17 @@ function App() {
     
 
   }, []);
+  
   //երբ UserId ին կլինի կբերի քարտի տվյալները 
-  useEffect(() => {
-    if (userId) {
-      axios.get(`http://localhost:3001/api/cart/${userId}`)
-        .then((res) =>{
-          setCart(res.data)
-        })
-        .catch((err) => console.error("Error fetching cart:", err));
-    }
-  }, [userId]);
+  // useEffect(() => {
+  //   if (userId) {
+  //     axios.get(`http://localhost:3001/api/cart/${userId}`)
+  //       .then((res) =>{
+  //         setCart(res.data)
+  //       })
+  //       .catch((err) => console.error("Error fetching cart:", err));
+  //   }
+  // }, [userId]);
 
 
 
@@ -80,8 +113,16 @@ function App() {
   function Layout({ children }) {
   return (
     <>
-      <Header count={cart?.items?.length || 0}/>
-      <main>{children}</main>
+      {/* Notification bar */}
+      {cartmsgdone && (
+        <div className="notification success">
+          {cartmsgdone}
+           <div className="progress"></div>
+        </div>
+      )}
+   {/* count={cart?.items?.length || 0} */}
+      <Header/>
+      <main className='main'>{children}</main>
       <Footer />
     </>
   );
@@ -94,7 +135,7 @@ const router = createBrowserRouter([
     path: "/",
     element: (
       <Layout>
-        <Products items = {products} />
+        <Home/>
       </Layout>
     ),
   },
@@ -118,7 +159,7 @@ const router = createBrowserRouter([
     path: "/cart",
     element: (
       <Layout>
-        <Cart bucket = {cart} />
+        <Cart baba = {userId} onDelete = {deleteFromCart} onUpdate = {updateFromCart}/>
       </Layout>
     ),
   },
@@ -141,7 +182,7 @@ const router = createBrowserRouter([
 ]);
 
     return <>
-    <RouterProvider router={router} />;
+    <RouterProvider router={router} />
     </>
     
       

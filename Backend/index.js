@@ -9,7 +9,7 @@ app.use(express.urlencoded())
 
 const PORT = 3001;
 const {getProducts,getByCategory,getById}  = require("./src/products.js")
-const {deleteItem,clearCart,getUserCart,getCarts,addCart, updateCart, mergeCartbyProd}  = require("./src/cart.js"); 
+const {deleteItem,clearCart,getUserCart,getCarts,addCart, updateCart, mergeCartbyProd, updateQuantityCart}  = require("./src/cart.js"); 
 
 const { getCategories } = require('./src/category.js');
 // app.use(cors())
@@ -95,17 +95,18 @@ app.post('/api/cart/:userId/add',async (req,res)=>{
 
 
 app.put('/api/cart/:userId/update',async(req,res)=>{
-    let {userId} = req.params 
+  try{
+     let {userId} = req.params 
     let {body} = req
-    await addCart(userId,body)
-    .then(()=>{
-       res.status(200).json({Done: "Update is Done"})
-    })
-    .catch(()=>{
-      res.status(404).json({error:"Error"})
-    })
+    let quantity = body.quantity
+      console.log(userId,body,quantity)
+    const items = await updateQuantityCart(userId,body,quantity)
 
-   
+     res.status(200).json(items)
+  }catch{
+     res.status(404).json({error:"Error"})
+  }
+
 })
 
 app.delete('/api/cart/:userId/remove/:productId',async(req,res)=>{
@@ -135,6 +136,7 @@ app.delete('/api/cart/:userId/clear',async(req,res)=>{
 
 app.get('/api/category',async(req,res)=>{
   let categories = await getCategories()
+  console.log("ok")
   res.send(categories)
 })
 

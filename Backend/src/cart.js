@@ -1,7 +1,7 @@
 const express = require('express');
 const path = require('path')
 const {readFile,writeFile} = require('fs/promises');
-const { getProducts } = require('./products');
+const { getProducts, updateQuantityProd } = require('./products');
 const filePath = path.join(__dirname,'..', 'DB', 'carts.json')
 
 
@@ -15,7 +15,16 @@ const getCarts = async () => {
     }
     
 }
-
+const updateQuantityCart = async (userId,data,qty) =>{
+    const carts = await getCarts()
+    const cart = getUserCart(carts,userId)
+    const targetId = data.productId 
+    const source = cart.items.find(elm => elm.productId === targetId)
+    source.quantity  += qty
+    updateCart(cart)
+    await writeFile(filePath, JSON.stringify(carts,null, 2))
+    return source
+}
 //Գտնել օգտագործողի քարտը
 const getUserCart = (data,userId) =>{
     return data.find(user =>user.userId == userId)
@@ -111,4 +120,4 @@ const mergeCartbyProd = async(data)=>{
 
 
 
-module.exports = {clearCart,deleteItem,getCarts,getUserCart,addCart,updateCart,mergeCartbyProd}
+module.exports = {clearCart,deleteItem,getCarts,getUserCart,addCart,updateCart,mergeCartbyProd,updateQuantityCart}

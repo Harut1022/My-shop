@@ -1,5 +1,5 @@
 import React from "react";
-import "../style/Product.css";
+// import "../style/Product.css";
 import { Link } from "react-router-dom";
 function ProductsGrid({ items }) {
   return (
